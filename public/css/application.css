@@ -1,0 +1,29 @@
+body {
+  background-color: #F2F2F2;
+}
+#main {
+  background-color: #fff;
+  margin-top: 20px;
+  -moz-box-shadow: 1px 1px 3px #ccc;
+  -webkit-box-shadow: 0 0 20px #eee;
+  -webkit-border-radius: 20px;
+}
+
+#main header {
+  padding: 10px 20px 5px;
+  -webkit-border-radius: 20px 20px 0 0;
+  background-color: #48CAF4;
+  color: #fff;
+}
+
+#main section {
+  padding: 20px;
+}
+
+#main form {
+  margin: 0;
+}
+
+#main table {
+  margin: 20px 0 0;
+}

@@ -3,9 +3,33 @@
   %meta{charset: "utf-8"}
   %link{rel: "stylesheet", href: "/css/bootstrap.min.css"}
   %link{rel: "stylesheet", href: "/css/application.css"}
-  %title [TITLE]
+  %title Unicoder
 %body
-
+  .container
+    .row
+      .span8#main
+        %header
+          %h1 Unicoder
+          %p.about
+            Unicode Codepoint Analyzer by
+            %a{href: "https://twitter.com/labocho"}labocho
+        %section
+          %form.form-horizontal
+            %input#text{type: "text", name: "text", value: @text}
+            %input.btn.btn-primary{type: "submit", value: "Analyze"}
+          - if @codepoints && !@codepoints.empty?
+            %table.table.table-striped.table-bordered.table-condensed
+              %thead
+                %tr
+                  %th Character
+                  %th Codepoint
+                  %th Name
+              %tbody
+                - @codepoints.each do |c|
+                  %tr
+                    %td= c[:char]
+                    %td= c[:uplus]
+                    %td= c[:name]
   %script{src: "http://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"}
   %script{src: "/js/bootstrap.min.js"}
   %script{src: "/js/application.js"}
