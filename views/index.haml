@@ -24,12 +24,17 @@
                   %th Character
                   %th Codepoint
                   %th Name
+                  %th
               %tbody
                 - @codepoints.each do |c|
                   %tr
                     %td= c[:char]
                     %td= c[:uplus]
                     %td= c[:name]
+                    %td
+                      - if c[:unihan]
+                        %a{href: c[:unihan], title: "Open in Unihan Database"}
+                          %i.icon-info-sign
   %script{src: "http://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"}
   %script{src: "/js/bootstrap.min.js"}
   %script{src: "/js/application.js"}
