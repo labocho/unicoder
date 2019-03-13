@@ -7,25 +7,30 @@ require "pp"
 
 set :haml, escape_html: true
 
+def uplus(codepoint)
+  "U+" + ("%X" % codepoint).rjust(4, "0")
+end
+
 get "/" do
   haml :index
 end
 
 get "/:text" do
   @text = params[:text]
-  @codepoints = @text.codepoints.map{|i|
-    c = UnicodeUtils::Codepoint.new(i)
-    info = { char: c.to_s,
-      ord: c.ord,
-      name: c.name,
-      uplus: c.uplus
+  @codepoints = @text.codepoints.map{|codepoint|
+    char = codepoint.chr(Encoding::UTF_8)
+    info = {
+      char: char,
+      ord: codepoint,
+      name: Unicode::Name.of(char),
+      uplus: uplus(codepoint)
     }
-    info[:unihan] = unihan_url(c) if c.name =~ /^CJK UNIFIED IDEOGRAPH/
+    info[:unihan] = unihan_url(codepoint) if info[:name] =~ /^CJK UNIFIED IDEOGRAPH/
     info
   }
   haml :index
 end
 
 def unihan_url(codepoint)
-  "http://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=#{codepoint.ord.to_s(16)}"
+  "http://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint=#{codepoint.to_s(16)}"
 end

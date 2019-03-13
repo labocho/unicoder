@@ -2,4 +2,4 @@ source :rubygems
 
 gem "sinatra"
 gem "haml"
-gem "unicode_utils"
+gem "unicode-x", require: "unicode/name"
