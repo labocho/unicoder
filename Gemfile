@@ -1,7 +1,8 @@
-source :rubygems
+source "https://rubygems.org"
 
-ruby "2.5.1"
+ruby "4.0.0"
 
 gem "sinatra"
 gem "haml"
 gem "unicode-x", require: "unicode/name"
+gem "puma"
